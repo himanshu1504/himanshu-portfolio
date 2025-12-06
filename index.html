@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himanshu Mishra | Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use Inter font and CUSTOM BLUE/CYAN theme colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e40af', // Darker Blue (Main Accent)
+                        'secondary-cyan': '#06b6d4', // Bright Cyan (Secondary Accent)
+                        'text-dark': '#1f2937', // Dark Gray (Main Text/Footer BG)
+                        'background-light': '#f9fafb', // Very Light Gray (Section BG)
+                        'accent-orange': '#f97316', // Bright Orange (CTA)
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ensuring smooth scrolling for navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom styles for professional look and feel */
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Style for the movable element */
+        .cursor-grab {
+            cursor: grab;
+            user-select: none; 
+        }
+        .cursor-grabbing {
+            cursor: grabbing;
+        }
+        .achievement-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background-light font-sans text-text-dark">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary-red transition duration-300 hover:text-secondary-cyan">
+                ʜɪᴍᴀɴsʜᴜ
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#skills" class="text-gray-600 hover:text-primary-blue transition duration-300 font-medium">Skills</a>
+                <a href="#projects" class="text-gray-600 hover:text-primary-blue transition duration-300 font-medium">Projects</a>
+                <a href="#about" class="text-gray-600 hover:text-primary-blue transition duration-300 font-medium">About</a>
+                <a href="#education" class="text-gray-600 hover:text-primary-blue transition duration-300 font-medium">Education</a>
+                <a href="#achievements" class="text-gray-600 hover:text-primary-blue transition duration-300 font-medium">Achievements</a>
+                <a href="#contact" class="text-gray-600 hover:text-primary-blue transition duration-300 font-medium">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md hover:bg-gray-100 transition duration-300">
+                <!-- Menu Icon (Hamburger) -->
+                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pb-3 space-y-1 sm:px-3 border-t">
+            <a href="#skills" class="block py-2 text-gray-600 hover:bg-gray-50 rounded-md font-medium">Skills</a>
+            <a href="#projects" class="block py-2 text-gray-600 hover:bg-gray-50 rounded-md font-medium">Projects</a>
+            <a href="#about" class="block py-2 text-gray-600 hover:bg-gray-50 rounded-md font-medium">About</a>
+            <a href="#education" class="block py-2 text-gray-600 hover:bg-gray-50 rounded-md font-medium">Education</a>
+            <a href="#achievements" class="block py-2 text-gray-600 hover:bg-gray-50 rounded-md font-medium">Achievements</a>
+            <a href="#contact" class="block py-2 text-gray-600 hover:bg-gray-50 rounded-md font-medium">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 md:py-32 bg-white" id="hero">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 md:grid md:grid-cols-2 md:gap-12 items-center">
+            
+            <!-- Image Column (Left on Desktop, Top on Mobile) -->
+            <div class="mb-12 md:mb-0 order-1">
+                <img src="WhatsApp Image 2025-09-30 at 1.21.36 PM.jpeg" 
+                     alt="Professional Profile Photo of Himanshu Mishra" 
+                     class="w-full h-auto object-cover rounded-3xl card-shadow mx-auto max-w-sm border-4 border-primary-black"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x600/06b6d4/ffffff?text=HIMANSHU';"
+                />
+            </div>
+
+            <!-- Text/CTA Column (Right on Desktop, Bottom on Mobile) -->
+            <div class="text-center md:text-left order-2">
+                <!-- MOVABLE TEXT ELEMENT -->
+                <h1 id="movable-text" class="text-5xl md:text-6xl font-extrabold leading-tight mb-4 text-text-dark relative cursor-grab transition-colors duration-150">
+                    Hello, I'm <span class="text-secondary-cyan">Himanshu Mishra</span>
+                </h1>
+                <!-- END MOVABLE TEXT ELEMENT -->
+                <p class="text-3xl md:text-4xl font-semibold text-primary-blue mb-4">Software Developer | Full-Stack Web Developer</p>
+                <p class="text-xl md:text-2xl text-gray-600 mb-8">
+                    Member of OmniFlow Nexus, building fast, clean, and user-focused digital experiences.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#projects" class="inline-block px-8 py-3 text-lg font-semibold text-white bg-accent-orange rounded-full hover:bg-orange-600 transition duration-300 card-shadow transform hover:scale-105">
+                        View My Projects
+                    </a>
+                    <a href="#contact" class="inline-block px-8 py-3 text-lg font-semibold text-primary-blue border-2 border-primary-blue rounded-full hover:bg-primary-blue hover:text-white transition duration-300 transform hover:scale-105">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="py-16 md:py-24 bg-background-light" id="skills">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-text-dark">Technical Skills & Expertise</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Skill Card 1: Software Development -->
+                <div class="bg-white p-8 rounded-xl card-shadow text-center hover:shadow-xl transition duration-300">
+                    <div class="text-primary-blue mb-4 mx-auto">
+                        <!-- Icon: Code -->
+                        <svg class="w-10 h-10 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-text-dark">Software & Logic</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        C, C++, Data Structures, Algorithms, Problem Solving, Python.
+                    </p>
+                </div>
+
+                <!-- Skill Card 2: Frontend Development -->
+                <div class="bg-white p-8 rounded-xl card-shadow text-center hover:shadow-xl transition duration-300">
+                    <div class="text-accent-orange mb-4 mx-auto">
+                        <!-- Icon: Mobile phone -->
+                        <svg class="w-10 h-10 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-text-dark">Full Stack Development</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        HTML, CSS, JavaScript, React.js ,Back-end (server, database, logic).
+                    </p>
+                </div>
+
+                <!-- Skill Card 3: Design, Tools & Hardware -->
+                <div class="bg-white p-8 rounded-xl card-shadow text-center hover:shadow-xl transition duration-300">
+                    <div class="text-secondary-cyan mb-4 mx-auto">
+                        <!-- Icon: Tools -->
+                        <svg class="w-10 h-10 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-text-dark">Design, Tools & Hardware</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Figma (UI/UX Design), Git & GitHub, VS Code, Linux basics, Hardware Logic, Drone Technology.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="py-16 md:py-24 bg-white" id="projects">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-text-dark">Featured Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project Card 1: Blockchain Traceability -->
+                <div class="bg-background-light rounded-xl overflow-hidden card-shadow hover:shadow-2xl transition duration-300">
+                    <img src="https://placehold.co/600x350/1e40af/ffffff?text=Blockchain+Trace+System" 
+                         alt="Project 1: Blockchain-Based Herbal Traceability System" 
+                         class="w-full h-48 object-cover" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x350/06b6d4/ffffff?text=PROJECT+1';"
+                    />
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary-blue">Blockchain Traceability</h3>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            Tracks herbal products from farm to customer to ensure authenticity and safety. Focused on Frontend UI, tracking dashboard, Figma UI/UX, and basic REST API integration.
+                        </p>
+                        <a href="#" target="_blank" class="text-accent-orange font-semibold hover:text-orange-600 transition duration-300 flex items-center">
+                            View Details
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 2: College Companion App -->
+                <div class="bg-background-light rounded-xl overflow-hidden card-shadow hover:shadow-2xl transition duration-300">
+                    <img src="https://placehold.co/600x350/06b6d4/ffffff?text=Hardware" 
+                         alt="Project 2: ML based Water Quality Prediction System" 
+                         class="w-full h-48 object-cover" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x350/1e40af/ffffff?text=PROJECT+2';"
+                    />
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary-blue">ML based Water Quality Prediction System</h3>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            A machine learning–based water quality prediction system that analyzes multiple chemical parameters to determine whether water is safe for drinking. My work included data preprocessing, model training, accuracy optimization, and prediction output handling.
+                        </p>
+                        <a href="#" target="_blank" class="text-accent-orange font-semibold hover:text-orange-600 transition duration-300 flex items-center">
+                            View Details
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 3: Library Management System (C) -->
+                <div class="bg-background-light rounded-xl overflow-hidden card-shadow hover:shadow-2xl transition duration-300">
+                    <img src="https://placehold.co/600x350/f97316/ffffff?text=Library+Management+(C)" 
+                         alt="Project 3: Library Management System (C)" 
+                         class="w-full h-48 object-cover" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x350/06b6d4/ffffff?text=PROJECT+3';"
+                    />
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary-blue">Library Management (C)</h3>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            A CLI-based system built using C structures with features like book entry, search, delete, and student record management. (Developed with Irish Shreya).
+                        </p>
+                        <a href="#" target="_blank" class="text-accent-orange font-semibold hover:text-orange-600 transition duration-300 flex items-center">
+                            View Code
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-xl text-gray-700 font-semibold mb-4">"Code hard. Stay sharp. Build different." ⚡😎</p>
+                <a href="#contact" class="inline-block px-8 py-3 text-lg font-semibold text-white bg-primary-blue rounded-full hover:bg-blue-800 transition duration-300 card-shadow transform hover:scale-105">
+                    See More on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-16 md:py-20 bg-primary-blue" id="about">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">About My Journey</h2>
+            <p class="text-xl text-blue-200 mb-6">
+              I am Himanshu Mishra, a passionate Full-Stack Developer currently pursuing ECE at BIT Sindri. My journey revolves around blending elegant user interfaces with powerful, high-performance backend logic. I aim to create digital experiences that are intuitive, scalable, visually refined, and engineered to deliver real impact.
+            </p>
+            <p class="text-xl text-blue-200 mb-8">
+               As a member of OmniFlow Nexus, I contribute to building modern web solutions and intelligent digital tools while learning fast and collaborating seamlessly. My diverse experience—from deep system logic in C/C++ to responsive frontend development, and even hands-on hardware exposure at the IIT ISM Drone Bootcamp—gives me a well-rounded, practical understanding of technology.
+            </p>
+            <p class="text-lg font-bold text-secondary-cyan italic mb-8">
+                “Code hard. Stay sharp. Build different.” ⚡😎
+            </p>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="py-16 md:py-20 bg-white" id="education">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-text-dark">🎓 Education</h2>
+            
+            <div class="space-y-8">
+                <div class="bg-background-light p-6 rounded-xl card-shadow flex justify-between items-center flex-wrap">
+                    <div>
+                        <h3 class="text-xl font-bold text-primary-blue">B.Tech — Electronics & Communication Engineering</h3>
+                        <p class="text-lg text-text-dark">BIT Sindri</p>
+                    </div>
+                    <p class="text-lg font-semibold text-gray-600 mt-2 sm:mt-0">2024–2028</p>
+                </div>
+                
+                <div class="bg-background-light p-6 rounded-xl card-shadow flex justify-between items-center flex-wrap">
+                    <div>
+                        <h3 class="text-xl font-bold text-primary-blue">Intermediate (2024)</h3>
+                        <p class="text-lg text-text-dark">Rajkamal Saraswati Vidya Mandir  82%</p>
+                    </div>
+                </div>
+
+                <div class="bg-background-light p-6 rounded-xl card-shadow flex justify-between items-center flex-wrap">
+                    <div>
+                        <h3 class="text-xl font-bold text-primary-blue">Matriculation</h3>
+                        <p class="text-lg text-text-dark">Model School Dalmianagar  93%</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- ACHIEVEMENTS & HOBBIES Section (NEW LOOK) -->
+    <section class="py-16 md:py-24 bg-background-light" id="achievements">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-text-dark">Achievements & Hobbies</h2>
+            
+            <h3 class="text-2xl font-bold text-primary-blue mb-6">Milestones Achieved</h3>
+            
+            <!-- Achievements Grid (2x2 on desktop) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
+                
+                <!-- Achievement 1: Texallarate Finalist -->
+                <div class="bg-white p-6 rounded-xl card-shadow achievement-card border-t-4 border-secondary-cyan">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <!-- Trophy Icon (Placeholder) -->
+                        <svg class="w-6 h-6 text-secondary-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M12 2v10m-3-4h6m-6 4h6m6 4V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2z"></path></svg>
+                        <p class="text-lg font-bold text-text-dark">Top Finalist</p>
+                    </div>
+                    <p class="text-sm text-gray-600 font-medium">Texallarate Program by IIT ISM Dhanbad</p>
+                </div>
+
+                <!-- Achievement 2: Techie of the Year -->
+                <div class="bg-white p-6 rounded-xl card-shadow achievement-card border-t-4 border-primary-blue">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <!-- Badge/Certificate Icon (Placeholder) -->
+                        <svg class="w-6 h-6 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7M5 7l4-4M19 7l-4 4m-4 8v-4M8 12h8"></path></svg>
+                        <p class="text-lg font-bold text-text-dark">Top Recognition</p>
+                    </div>
+                    <p class="text-sm text-gray-600 font-medium">Certificate of Appreciation: Techie of the Year</p>
+                </div>
+
+                <!-- Achievement 3: Startup India Top 25 -->
+                <div class="bg-white p-6 rounded-xl card-shadow achievement-card border-t-4 border-accent-orange">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <!-- Rocket Icon (Placeholder) -->
+                        <svg class="w-6 h-6 text-accent-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 10.5V6.75M13.5 10.5H18M7.5 10.5H12M12 18V6M12 18H7.5M12 6H18m0 0l-7.5 7.5L3 12l9-9"></path></svg>
+                        <p class="text-lg font-bold text-text-dark">Startup India Rank</p>
+                    </div>
+                    <p class="text-sm text-gray-600 font-medium">Selected as Top 25 Team by JUT Ranchi</p>
+                </div>
+
+                <!-- Achievement 4: Drone Bootcamp -->
+                <div class="bg-white p-6 rounded-xl card-shadow achievement-card border-t-4 border-secondary-cyan">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <!-- Drone/Chip Icon (Placeholder) -->
+                        <svg class="w-6 h-6 text-secondary-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v-1a3 3 0 003-3V6a3 3 0 00-3-3H4m10 0v11m-10 0h11m-4-11h-4m4 0l4-4m-4 4l-4-4m4 4v4m-4 0l4-4m4 4l-4-4"></path></svg>
+                        <p class="text-lg font-bold text-text-dark">Hardware Build</p>
+                    </div>
+                    <p class="text-sm text-gray-600 font-medium">Built a Real Drone during IIT ISM Dhanbad Bootcamp</p>
+                </div>
+
+            </div>
+
+            <!-- Additional Achievements & Hobbies Row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                
+                <!-- Secondary Achievements List -->
+                <div>
+                    <h3 class="text-2xl font-bold text-primary-blue mb-4">Other Milestones</h3>
+                    <ul class="space-y-3 text-lg text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-primary-blue mr-3 text-xl font-bold">&bull;</span>
+                            <p>Finalist of the Uddan UG Fellowship Program by TexhMin, IIT ISM Dhanbad.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-primary-blue mr-3 text-xl font-bold">&bull;</span>
+                            <p>Software & Frontend Member at OmniFlow Nexus (Web solutions development).</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-primary-blue mr-3 text-xl font-bold">&bull;</span>
+                            <p>Member of Model Club BIT Sindri and Hackathon/Startup event participant.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-primary-blue mr-3 text-xl font-bold">&bull;</span>
+                            <p>Certifications in C, C++, Athletics, and Volleyball.</p>
+                        </li>
+                        
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Hobbies List (Card View) -->
+                <div>
+                    <h3 class="text-2xl font-bold text-primary-blue mb-4">Interests & Activities</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        
+                        <!-- Hobby 1: Photography -->
+                        <div class="bg-white p-5 rounded-xl card-shadow text-center achievement-card border-l-4 border-accent-orange">
+                            <svg class="w-8 h-8 text-accent-orange mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.218A2 2 0 0110.697 4h2.606a2 2 0 011.664.89l.812 1.218A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+                            <p class="text-md font-semibold text-text-dark">Photography</p>
+                        </div>
+                        
+                        <!-- Hobby 2: UI/UX Designing -->
+                        <div class="bg-white p-5 rounded-xl card-shadow text-center achievement-card border-l-4 border-secondary-cyan">
+                            <svg class="w-8 h-8 text-secondary-cyan mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.813-1.813A2.868 2.868 0 0116 4h4a2 2 0 012 2v4a2 2 0 01-2 2h-4a2 2 0 01-2-2V6.343z"></path></svg>
+                            <p class="text-md font-semibold text-text-dark">UI/UX Designing</p>
+                        </div>
+
+                        <!-- Hobby 3: Coding -->
+                        <div class="bg-white p-5 rounded-xl card-shadow text-center achievement-card border-l-4 border-primary-blue">
+                            <svg class="w-8 h-8 text-primary-blue mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                            <p class="text-md font-semibold text-text-dark">Coding</p>
+                        </div>
+                        
+                        <!-- Hobby 4: New Tech -->
+                        <div class="bg-white p-5 rounded-xl card-shadow text-center achievement-card border-l-4 border-accent-orange">
+                            <svg class="w-8 h-8 text-accent-orange mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2h.01M12 6v10M12 6H5a2 2 0 00-2 2v6a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-7M19 9h-2m2 0l-4 4m0 0l-4-4m4 4l4 4m-4-4V6"></path></svg>
+                            <p class="text-md font-semibold text-text-dark">Tech Exploration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact/Connect Section (UPDATED) -->
+    <section class="py-16 md:py-24 bg-primary-blue" id="contact">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">Connect & Contact</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                
+                <!-- Card 1: LinkedIn -->
+                <a href="https://www.linkedin.com/in/himanshu-mishra-432334330?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="bg-white p-4 rounded-xl card-shadow hover:bg-blue-50 transition duration-300 transform hover:scale-105 group">
+                    <svg class="w-8 h-8 text-primary-blue mx-auto mb-2 group-hover:text-blue-600" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.539v-5.632c0-1.341-.532-2.128-1.745-2.128-1.57 0-2.431 1.054-2.431 2.502v5.258h-3.539s.047-9.458 0-10.424h3.539v1.658c.504-.776 1.391-2.001 3.197-2.001 2.33 0 4.195 1.545 4.195 4.887v5.879zM5.597 8.35c-1.258 0-2.046-.849-2.046-1.921 0-1.074.789-1.921 2.046-1.921 1.259 0 2.047.847 2.047 1.921 0 1.072-.788 1.921-2.047 1.921zM22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10z"></path></svg>
+                    <p class="text-lg font-semibold text-text-dark">LinkedIn</p>
+                    <p class="text-xs text-gray-500 mt-1">[View Profile]</p>
+                </a>
+                
+                <!-- Card 2: GitHub -->
+                <a href="https://github.com/himanshu1504" target="_blank" class="bg-white p-4 rounded-xl card-shadow hover:bg-blue-50 transition duration-300 transform hover:scale-105 group">
+                    <svg class="w-8 h-8 text-text-dark mx-auto mb-2 group-hover:text-primary-blue" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M12 2C6.475 2 2 6.475 2 12a9.994 9.994 0 006.838 9.488c.5.092.682-.218.682-.483 0-.237-.008-.868-.013-1.7zM10.27 20.35c-3.328-.737-5.71-3.64-5.71-7.147 0-3.923 3.181-7.104 7.104-7.104 3.923 0 7.104 3.181 7.104 7.104 0 3.507-2.382 6.41-5.71 7.147.013.265.013.868 0 1.133.004.265-.182.576-.682.483-3.35-.916-5.733-4.223-5.733-8.083 0-4.437 3.61-8.047 8.047-8.047 4.437 0 8.047 3.61 8.047 8.047 0 3.86-2.383 7.17-5.733 8.083.5.093.682.404.682.721 0 .237-.008.868-.013 1.7 0 .265.182.483.682.483A9.994 9.994 0 0022 12C22 6.475 17.525 2 12 2S2 6.475 2 12c0 5.525 4.475 10 10 10a9.994 9.994 0 006.838-2.512z" clip-rule="evenodd"></path></svg>
+                    <p class="text-lg font-semibold text-text-dark">GitHub</p>
+                    <p class="text-xs text-gray-500 mt-1">[View Repos]</p>
+                </a>
+                
+                <!-- Card 3: Email -->
+                <a href="mailto:himnsu1521@gmail.com" class="bg-white p-4 rounded-xl card-shadow hover:bg-blue-50 transition duration-300 transform hover:scale-105 group">
+                    <svg class="w-8 h-8 text-secondary-cyan mx-auto mb-2 group-hover:text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <p class="text-lg font-semibold text-text-dark">Email</p>
+                    <p class="text-xs text-gray-500 mt-1">himnsu1521@gmail.com</p>
+                </a>
+                
+                <!-- Card 4: Phone -->
+                <a href="tel:+910000000000" class="bg-white p-4 rounded-xl card-shadow hover:bg-blue-50 transition duration-300 transform hover:scale-105 group">
+                    <svg class="w-8 h-8 text-accent-orange mx-auto mb-2 group-hover:text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.15c-.15.075-.252.238-.252.4v.74c0 .245.102.408.252.483l2.257 1.15c.677.345 1.408-.252 1.21-.948l-1.498-4.493a1 1 0 01-.948-.684H5a2 2 0 01-2-2zM15 11h.01M19 11h.01M12 21h.01"></path></svg>
+                    <p class="text-lg font-semibold text-text-dark">Phone</p>
+                    <p class="text-xs text-gray-500 mt-1">+91 9507050593</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-dark py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; <span id="current-year"></span> Himanshu Mishra Portfolio. All rights reserved.</p>
+            <!-- Removing redundant links from the footer -->
+        </div>
+    </footer>
+
+    <script>
+        // Get the current year for the footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // --- Mobile Menu Toggle Logic ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- Make Text Movable Logic (Drag and Drop) ---
+        const movableText = document.getElementById('movable-text');
+        let isDragging = false;
+        let currentX;
+        let currentY;
+        let initialX;
+        let initialY;
+        let xOffset = 0;
+        let yOffset = 0;
+
+        if (movableText) {
+            // Mouse Events
+            movableText.addEventListener("mousedown", dragStart);
+            document.addEventListener("mouseup", dragEnd); // Listener on document for continuous drag
+            document.addEventListener("mousemove", drag);
+
+            // Touch Events (for mobile)
+            movableText.addEventListener("touchstart", dragStart);
+            document.addEventListener("touchend", dragEnd); // Listener on document for continuous drag
+            document.addEventListener("touchmove", drag);
+        }
+
+        function dragStart(e) {
+            // Use e.touches[0] for touch events, or e for mouse events
+            const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+            const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+
+            // Calculate initial offset from element's current position
+            initialX = clientX - xOffset;
+            initialY = clientY - yOffset;
+            
+            isDragging = true;
+            movableText.classList.add('cursor-grabbing');
+            
+            if (e.type !== "touchstart") {
+                e.preventDefault(); // Prevent default mouse actions (like text selection)
+            }
+        }
+
+        function dragEnd(e) {
+            // Update the initial positions for the next drag operation
+            if (isDragging) {
+                initialX = currentX;
+                initialY = currentY;
+            }
+            isDragging = false;
+            movableText.classList.remove('cursor-grabbing');
+        }
+
+        function drag(e) {
+            if (isDragging) {
+                // Use e.touches[0] for touch events, or e for mouse events
+                const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+                const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+
+                currentX = clientX - initialX;
+                currentY = clientY - initialY;
+                
+                xOffset = currentX;
+                yOffset = currentY;
+
+                setTranslate(currentX, currentY, movableText);
+
+                if (e.type === "touchmove") {
+                    e.preventDefault(); // Prevent scrolling while dragging on touch devices
+                }
+            }
+        }
+
+        function setTranslate(xPos, yPos, el) {
+            // Use translate3d for hardware acceleration
+            el.style.transform = "translate3d(" + xPos + "px, " + yPos + "px, 0)";
+        }
+    </script>
+</body>
+</html>
